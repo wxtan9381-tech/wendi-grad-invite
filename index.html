@@ -10,7 +10,6 @@
       --ink: #11223b;
       --red: #b91c2c;
       --navy: #11223b;
-      --gold: #d9a441;
       --card-bg: #fffdf9;
     }
     * { box-sizing: border-box; }
@@ -176,14 +175,14 @@
       <div class="tag">Convocation Blind Box</div>
       <h1>Tan Win Xuan (Wendi)</h1>
       <div class="meta">
-        Sat, Jan 30, 2027 • 1:35 PM photo op (Grand Hall, Taylor's Lakeside Campus)<br />
+        Sat, Jan 30, 2027 • 2-3PM (Grand Hall, Taylor's Lakeside Campus)<br />
         RSVP by Jan 20 • Text when you arrive • No e-ticket needed
       </div>
     </div>
 
     <div class="stage">
       <div class="card-frame" id="cardFrame">
-        <img id="cardImg" src="cards/1.jpg" alt="Blind box card" />
+        <img id="cardImg" src="1card.png" alt="Blind box card" />
       </div>
       <div class="badge-row">
         <span id="cardTitle">1/7 — Campus selfie check-in</span>
@@ -208,13 +207,13 @@
 
   <script>
     const CARDS = [
-      { id: 1, title: "1/7 — Campus selfie check-in", weight: 18, secret: false, src: "cards/1.jpg" },
-      { id: 2, title: "2/7 — Laptop reflection lore", weight: 18, secret: false, src: "cards/2.jpg" },
-      { id: 3, title: "3/7 — Survived the exam", weight: 18, secret: false, src: "cards/3.jpg" },
-      { id: 4, title: "4/7 — Lecture hall zoning out", weight: 18, secret: false, src: "cards/4.jpg" },
-      { id: 5, title: "5/7 — Class nap speedrun", weight: 18, secret: false, src: "cards/5.jpg" },
-      { id: 6, title: "6/7 — Taylor's waffle run", weight: 15, secret: false, src: "cards/6.jpg" },
-      { id: 7, title: "7/7 • SECRET — Dad + luggage move-in", weight: 5, secret: true, src: "cards/7.jpg" }
+      { id: 1, title: "1/7 — Campus selfie check-in", weight: 18, secret: false, src: "1card.png" },
+      { id: 2, title: "2/7 — Laptop reflection lore", weight: 18, secret: false, src: "2card.png" },
+      { id: 3, title: "3/7 — Survived the exam", weight: 18, secret: false, src: "3card.png" },
+      { id: 4, title: "4/7 — Lecture hall zoning out", weight: 18, secret: false, src: "4card.png" },
+      { id: 5, title: "5/7 — Class nap speedrun", weight: 18, secret: false, src: "5card.png" },
+      { id: 6, title: "6/7 — Taylor's waffle run", weight: 15, secret: false, src: "6card.png" },
+      { id: 7, title: "7/7 • SECRET — Dad + luggage move-in", weight: 5, secret: true, src: "7card.png" }
     ];
 
     const STORAGE_KEY = "wendi_grad_blindbox_v1";
