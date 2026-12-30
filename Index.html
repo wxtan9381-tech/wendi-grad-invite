@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wendi's Convocation Blind Box Invite</title>
+  <style>
+    :root {
+      --bg: #faf6ef;
+      --ink: #11223b;
+      --red: #b91c2c;
+      --navy: #11223b;
+      --gold: #d9a441;
+      --card-bg: #fffdf9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #fffaf0, var(--bg));
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 14px 48px;
+    }
+    .wrap { width: 100%; max-width: 460px; }
+    .header {
+      text-align: center;
+      background: var(--card-bg);
+      border: 3px solid var(--navy);
+      border-radius: 20px;
+      padding: 16px 14px;
+      box-shadow: 0 6px 0 var(--navy);
+      margin-bottom: 16px;
+    }
+    .tag {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    h1 { margin: 2px 0 4px; font-size: 20px; }
+    .meta { font-size: 13px; color: #394b66; line-height: 1.45; }
+
+    .stage {
+      background: var(--card-bg);
+      border: 3px solid var(--navy);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 7px 0 var(--navy);
+      text-align: center;
+    }
+    .card-frame {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 14px;
+      border: 2px solid var(--navy);
+      background: #f2ece1;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .card-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .rarity {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+    .rarity.secret {
+      background: linear-gradient(90deg, #b8860b, #f5cf66, #b8860b);
+      color: #11223b;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    button, a.btn {
+      appearance: none;
+      border: 2.5px solid var(--navy);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 0 var(--navy);
+      transition: transform .08s ease;
+    }
+    button:active, a.btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--navy); }
+    .btn-roll { background: var(--red); color: #fff; grid-column: span 2; font-size: 16px; }
+    .btn-rsvp { background: #1ea856; color: #fff; }
+    .btn-reset { background: #efe9dc; color: var(--navy); }
+
+    .collection {
+      margin-top: 18px;
+      background: var(--card-bg);
+      border: 3px solid var(--navy);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 5px 0 var(--navy);
+    }
+    .collection-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+    .slot {
+      aspect-ratio: 3 / 4;
+      border-radius: 8px;
+      border: 2px solid #c6bfb2;
+      background: #e9e2d5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #6b7280;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .slot.owned { border-color: var(--navy); background: #fff; color: var(--navy); }
+    .slot img { width: 100%; height: 100%; object-fit: cover; }
+
+    .shake { animation: shake .42s ease; }
+    @keyframes shake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-2.5deg) scale(1.02); }
+      50% { transform: rotate(2.5deg) scale(1.02); }
+      75% { transform: rotate(-1.5deg) scale(1.01); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="tag">Convocation Blind Box</div>
+      <h1>Tan Win Xuan (Wendi)</h1>
+      <div class="meta">
+        Sat, Jan 30, 2027 • 1:35 PM photo op (Grand Hall, Taylor's Lakeside Campus)<br />
+        RSVP by Jan 20 • Text when you arrive • No e-ticket needed
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="card-frame" id="cardFrame">
+        <img id="cardImg" src="cards/1.jpg" alt="Blind box card" />
+      </div>
+      <div class="badge-row">
+        <span id="cardTitle">1/7 — Campus selfie check-in</span>
+        <span class="rarity" id="cardRarity">Regular</span>
+      </div>
+
+      <div class="actions">
+        <button class="btn-roll" id="rollBtn" type="button">Roll Blind Box</button>
+        <a class="btn btn-rsvp" id="rsvpLink" target="_blank" rel="noopener">WhatsApp RSVP</a>
+        <button class="btn-reset" id="resetBtn" type="button">Reset Tracker</button>
+      </div>
+    </div>
+
+    <div class="collection">
+      <div class="collection-top">
+        <span>Collection Tracker</span>
+        <span id="progressText">0 / 7</span>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </div>
+
+  <script>
+    const CARDS = [
+      { id: 1, title: "1/7 — Campus selfie check-in", weight: 18, secret: false, src: "cards/1.jpg" },
+      { id: 2, title: "2/7 — Laptop reflection lore", weight: 18, secret: false, src: "cards/2.jpg" },
+      { id: 3, title: "3/7 — Survived the exam", weight: 18, secret: false, src: "cards/3.jpg" },
+      { id: 4, title: "4/7 — Lecture hall zoning out", weight: 18, secret: false, src: "cards/4.jpg" },
+      { id: 5, title: "5/7 — Class nap speedrun", weight: 18, secret: false, src: "cards/5.jpg" },
+      { id: 6, title: "6/7 — Taylor's waffle run", weight: 15, secret: false, src: "cards/6.jpg" },
+      { id: 7, title: "7/7 • SECRET — Dad + luggage move-in", weight: 5, secret: true, src: "cards/7.jpg" }
+    ];
+
+    const STORAGE_KEY = "wendi_grad_blindbox_v1";
+    let owned = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    let current = CARDS[0];
+
+    const cardFrame = document.getElementById("cardFrame");
+    const cardImg = document.getElementById("cardImg");
+    const cardTitle = document.getElementById("cardTitle");
+    const cardRarity = document.getElementById("cardRarity");
+    const progressText = document.getElementById("progressText");
+    const gridEl = document.getElementById("grid");
+    const rsvpLink = document.getElementById("rsvpLink");
+
+    function fallbackSvg(card) {
+      const label = encodeURIComponent(card.title);
+      return `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='800'><rect width='100%25' height='100%25' fill='${card.secret ? "%2311223b" : "%23b91c2c"}'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23fffdf9' font-size='28' font-family='sans-serif'>${label}</text></svg>`;
+    }
+
+    function updateRsvpLink() {
+      const msg = encodeURIComponent(
+        `Hi Wendi! I rolled "${current.title}" for your convocation on Jan 30, 2027. Count me in for the photo op!`
+      );
+      rsvpLink.href = `https://wa.me/60169239381?text=${msg}`;
+    }
+
+    function renderCard(card) {
+      current = card;
+      cardImg.onerror = () => { cardImg.onerror = null; cardImg.src = fallbackSvg(card); };
+      cardImg.src = card.src;
+      cardImg.alt = card.title;
+      cardTitle.textContent = card.title;
+      cardRarity.textContent = card.secret ? "Hidden Secret" : "Regular";
+      cardRarity.className = card.secret ? "rarity secret" : "rarity";
+      updateRsvpLink();
+    }
+
+    function renderGrid() {
+      gridEl.innerHTML = "";
+      CARDS.forEach((card) => {
+        const slot = document.createElement("div");
+        const isOwned = owned.includes(card.id);
+        slot.className = "slot" + (isOwned ? " owned" : "");
+        slot.title = isOwned ? card.title : (card.secret ? "Hidden Secret" : `Card ${card.id}`);
+        if (isOwned) {
+          const img = document.createElement("img");
+          img.src = card.src;
+          img.alt = card.title;
+          img.onerror = () => { img.remove(); slot.textContent = card.id; };
+          slot.appendChild(img);
+          slot.onclick = () => renderCard(card);
+        } else {
+          slot.textContent = card.secret ? "?" : card.id;
+        }
+        gridEl.appendChild(slot);
+      });
+      progressText.textContent = `${owned.length} / ${CARDS.length}`;
+    }
+
+    function pickWeighted() {
+      const total = CARDS.reduce((sum, c) => sum + c.weight, 0);
+      let r = Math.random() * total;
+      for (const card of CARDS) {
+        r -= card.weight;
+        if (r <= 0) return card;
+      }
+      return CARDS[0];
+    }
+
+    document.getElementById("rollBtn").addEventListener("click", () => {
+      cardFrame.classList.remove("shake");
+      void cardFrame.offsetWidth;
+      cardFrame.classList.add("shake");
+      const picked = pickWeighted();
+      if (!owned.includes(picked.id)) {
+        owned.push(picked.id);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(owned));
+      }
+      renderCard(picked);
+      renderGrid();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      owned = [];
+      localStorage.removeItem(STORAGE_KEY);
+      renderGrid();
+    });
+
+    renderCard(current);
+    renderGrid();
+  </script>
+</body>
+</html>
