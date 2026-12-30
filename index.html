@@ -103,7 +103,7 @@
       gap: 10px;
       margin-top: 14px;
     }
-    button, a.btn {
+    button, a.btn, label.btn {
       appearance: none;
       border: 2.5px solid var(--navy);
       border-radius: 14px;
@@ -118,13 +118,45 @@
       box-shadow: 0 4px 0 var(--navy);
       transition: transform .08s ease;
     }
-    button:active, a.btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--navy); }
+    button:active, a.btn:active, label.btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--navy); }
     .btn-roll { background: var(--red); color: #fff; grid-column: span 2; font-size: 16px; }
     .btn-rsvp { background: #1ea856; color: #fff; }
     .btn-reset { background: #efe9dc; color: var(--navy); }
 
+    .secret-box {
+      margin-top: 16px;
+      background: #11223b;
+      color: #fffdf9;
+      border: 3px solid var(--navy);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 5px 0 rgba(17, 34, 59, .35);
+    }
+    .secret-box h2 { margin: 0 0 4px; font-size: 15px; color: #f5cf66; }
+    .secret-box p { margin: 0 0 10px; font-size: 12.5px; color: #dbe4f0; line-height: 1.4; }
+    .secret-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .btn-unlock { background: #f5cf66; color: #11223b; flex: 1; }
+    .secret-status { font-size: 12px; font-weight: 700; color: #86efac; margin-top: 8px; }
+    .proof-preview {
+      margin-top: 10px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,.08);
+      padding: 8px;
+      border-radius: 12px;
+    }
+    .proof-preview img {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1.5px solid #f5cf66;
+    }
+    .proof-preview span { font-size: 12px; color: #fffdf9; }
+
     .collection {
-      margin-top: 18px;
+      margin-top: 16px;
       background: var(--card-bg);
       border: 3px solid var(--navy);
       border-radius: 20px;
@@ -158,6 +190,7 @@
       overflow: hidden;
     }
     .slot.owned { border-color: var(--navy); background: #fff; color: var(--navy); }
+    .slot.locked-secret { background: #1f2d44; color: #f5cf66; border-style: dashed; }
     .slot img { width: 100%; height: 100%; object-fit: cover; }
 
     .shake { animation: shake .42s ease; }
@@ -167,6 +200,7 @@
       50% { transform: rotate(2.5deg) scale(1.02); }
       75% { transform: rotate(-1.5deg) scale(1.01); }
     }
+    input[type="file"] { display: none; }
   </style>
 </head>
 <body>
@@ -190,9 +224,25 @@
       </div>
 
       <div class="actions">
-        <button class="btn-roll" id="rollBtn" type="button">Roll Blind Box</button>
+        <button class="btn-roll" id="rollBtn" type="button">Roll Blind Box (1–6)</button>
         <a class="btn btn-rsvp" id="rsvpLink" target="_blank" rel="noopener">WhatsApp RSVP</a>
         <button class="btn-reset" id="resetBtn" type="button">Reset Tracker</button>
+      </div>
+    </div>
+
+    <div class="secret-box">
+      <h2>🔒 Secret Card 7/7 — Photo Unlock</h2>
+      <p>
+        Card 7/7 is excluded from normal rolls. Upload a convocation photo with Wendi to unlock it on your device (and don't forget to send it to her on WhatsApp!).
+      </p>
+      <div class="secret-row">
+        <label class="btn btn-unlock" for="secretPhotoInput">Upload Convocation Photo</label>
+        <input id="secretPhotoInput" type="file" accept="image/*" />
+      </div>
+      <div class="secret-status" id="secretStatus">Locked — upload a photo to unlock 7/7.</div>
+      <div class="proof-preview" id="proofPreview">
+        <img id="proofImg" alt="Uploaded convocation photo" />
+        <span id="proofText">Photo attached for Secret 7/7!</span>
       </div>
     </div>
 
@@ -206,19 +256,30 @@
   </div>
 
   <script>
-    const CARDS = [
-      { id: 1, title: "1/7 — Campus selfie check-in", weight: 18, secret: false, src: "1card.png" },
-      { id: 2, title: "2/7 — Laptop reflection lore", weight: 18, secret: false, src: "2card.png" },
-      { id: 3, title: "3/7 — Survived the exam", weight: 18, secret: false, src: "3card.png" },
-      { id: 4, title: "4/7 — Lecture hall zoning out", weight: 18, secret: false, src: "4card.png" },
-      { id: 5, title: "5/7 — Class nap speedrun", weight: 18, secret: false, src: "5card.png" },
-      { id: 6, title: "6/7 — Taylor's waffle run", weight: 15, secret: false, src: "6card.png" },
-      { id: 7, title: "7/7 • SECRET — Dad + luggage move-in", weight: 5, secret: true, src: "7card.png" }
+    const REGULAR_CARDS = [
+      { id: 1, title: "1/7 — Campus selfie check-in", weight: 20, secret: false, src: "1card.png" },
+      { id: 2, title: "2/7 — Laptop reflection lore", weight: 20, secret: false, src: "2card.png" },
+      { id: 3, title: "3/7 — Survived the exam", weight: 20, secret: false, src: "3card.png" },
+      { id: 4, title: "4/7 — Lecture hall zoning out", weight: 20, secret: false, src: "4card.png" },
+      { id: 5, title: "5/7 — Class nap speedrun", weight: 12, secret: false, src: "5card.png" },
+      { id: 6, title: "6/7 — Taylor's waffle run", weight: 8, secret: false, src: "6card.png" }
     ];
 
-    const STORAGE_KEY = "wendi_grad_blindbox_v1";
+    const SECRET_CARD = {
+      id: 7,
+      title: "7/7 • SECRET — Dad + luggage move-in",
+      weight: 0,
+      secret: true,
+      src: "7card.png"
+    };
+
+    const ALL_CARDS = [...REGULAR_CARDS, SECRET_CARD];
+    const STORAGE_KEY = "wendi_grad_blindbox_v2";
+    const SECRET_KEY = "wendi_grad_secret_unlocked_v2";
+
     let owned = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    let current = CARDS[0];
+    let secretUnlocked = localStorage.getItem(SECRET_KEY) === "1";
+    let current = REGULAR_CARDS[0];
 
     const cardFrame = document.getElementById("cardFrame");
     const cardImg = document.getElementById("cardImg");
@@ -227,6 +288,10 @@
     const progressText = document.getElementById("progressText");
     const gridEl = document.getElementById("grid");
     const rsvpLink = document.getElementById("rsvpLink");
+    const secretStatus = document.getElementById("secretStatus");
+    const proofPreview = document.getElementById("proofPreview");
+    const proofImg = document.getElementById("proofImg");
+    const proofText = document.getElementById("proofText");
 
     function fallbackSvg(card) {
       const label = encodeURIComponent(card.title);
@@ -234,8 +299,11 @@
     }
 
     function updateRsvpLink() {
+      const extra = current.secret
+        ? " (I even unlocked Secret 7/7 with my convocation photo!)"
+        : "";
       const msg = encodeURIComponent(
-        `Hi Wendi! I rolled "${current.title}" for your convocation on Jan 30, 2027. Count me in for the photo op!`
+        `Hi Wendi! I rolled "${current.title}"${extra} for your convocation on Jan 30, 2027. Count me in!`
       );
       rsvpLink.href = `https://wa.me/60169239381?text=${msg}`;
     }
@@ -251,13 +319,26 @@
       updateRsvpLink();
     }
 
+    function renderSecretUI() {
+      if (secretUnlocked) {
+        secretStatus.textContent = "Unlocked! Tap slot 7 below anytime to view the secret card.";
+      } else {
+        secretStatus.textContent = "Locked — upload a photo to unlock 7/7.";
+      }
+    }
+
     function renderGrid() {
       gridEl.innerHTML = "";
-      CARDS.forEach((card) => {
+      ALL_CARDS.forEach((card) => {
         const slot = document.createElement("div");
-        const isOwned = owned.includes(card.id);
-        slot.className = "slot" + (isOwned ? " owned" : "");
-        slot.title = isOwned ? card.title : (card.secret ? "Hidden Secret" : `Card ${card.id}`);
+        const isSecret = card.secret;
+        const isOwned = isSecret ? secretUnlocked : owned.includes(card.id);
+
+        slot.className = "slot" + (isOwned ? " owned" : (isSecret ? " locked-secret" : ""));
+        slot.title = isOwned
+          ? card.title
+          : (isSecret ? "Upload a convocation photo to unlock" : `Card ${card.id}`);
+
         if (isOwned) {
           const img = document.createElement("img");
           img.src = card.src;
@@ -266,28 +347,33 @@
           slot.appendChild(img);
           slot.onclick = () => renderCard(card);
         } else {
-          slot.textContent = card.secret ? "?" : card.id;
+          slot.textContent = isSecret ? "🔒" : card.id;
+          if (isSecret) {
+            slot.onclick = () => document.getElementById("secretPhotoInput").click();
+          }
         }
         gridEl.appendChild(slot);
       });
-      progressText.textContent = `${owned.length} / ${CARDS.length}`;
+
+      const totalOwned = owned.filter((id) => id !== 7).length + (secretUnlocked ? 1 : 0);
+      progressText.textContent = `${totalOwned} / ${ALL_CARDS.length}`;
     }
 
-    function pickWeighted() {
-      const total = CARDS.reduce((sum, c) => sum + c.weight, 0);
+    function pickRegularWeighted() {
+      const total = REGULAR_CARDS.reduce((sum, c) => sum + c.weight, 0);
       let r = Math.random() * total;
-      for (const card of CARDS) {
+      for (const card of REGULAR_CARDS) {
         r -= card.weight;
         if (r <= 0) return card;
       }
-      return CARDS[0];
+      return REGULAR_CARDS[0];
     }
 
     document.getElementById("rollBtn").addEventListener("click", () => {
       cardFrame.classList.remove("shake");
       void cardFrame.offsetWidth;
       cardFrame.classList.add("shake");
-      const picked = pickWeighted();
+      const picked = pickRegularWeighted();
       if (!owned.includes(picked.id)) {
         owned.push(picked.id);
         localStorage.setItem(STORAGE_KEY, JSON.stringify(owned));
@@ -296,12 +382,45 @@
       renderGrid();
     });
 
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      owned = [];
-      localStorage.removeItem(STORAGE_KEY);
+    document.getElementById("secretPhotoInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        proofImg.src = reader.result;
+        proofText.textContent = `Uploaded: ${file.name} (send it to Wendi on WhatsApp too!)`;
+        proofPreview.style.display = "flex";
+      };
+      reader.readAsDataURL(file);
+
+      secretUnlocked = true;
+      localStorage.setItem(SECRET_KEY, "1");
+      if (!owned.includes(7)) {
+        owned.push(7);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(owned));
+      }
+
+      cardFrame.classList.remove("shake");
+      void cardFrame.offsetWidth;
+      cardFrame.classList.add("shake");
+
+      renderSecretUI();
+      renderCard(SECRET_CARD);
       renderGrid();
     });
 
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      owned = [];
+      secretUnlocked = false;
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(SECRET_KEY);
+      proofPreview.style.display = "none";
+      renderSecretUI();
+      renderGrid();
+    });
+
+    renderSecretUI();
     renderCard(current);
     renderGrid();
   </script>
